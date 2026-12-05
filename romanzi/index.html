@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Romanzi · Handemiyy</title>
-<meta name="description" content="I romanzi di Handemiyy da leggere, in italiano e in turco: Terk Ettiğiniz Kız, venti capitoli con lettura ad alta voce e download in PDF, EPUB e Word.">
+<meta name="description" content="I romanzi di Handemiyy da leggere, in italiano e in turco: I miei cinque gradini e Terk Ettiğiniz Kız, con download in PDF, EPUB e Word.">
 <meta name="theme-color" content="#f6f1ea">
 <meta property="og:type" content="book">
-<meta property="og:title" content="Terk Ettiğiniz Kız · Romanzi di Handemiyy">
-<meta property="og:description" content="Un romanzo in venti capitoli da leggere, in italiano e in turco.">
-<meta property="og:image" content="https://napoli1984.github.io/Handemiyy-/romanzi/terk-ettiginiz-kiz/copertina.jpg">
+<meta property="og:title" content="I miei cinque gradini · Romanzi di Handemiyy">
+<meta property="og:description" content="I romanzi di Handemiyy da leggere, in italiano e in turco.">
+<meta property="og:image" content="https://napoli1984.github.io/Handemiyy-/romanzi/i-miei-cinque-gradini/copertina.jpg">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@500;600&family=Jost:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap">
-<link rel="preload" as="image" href="terk-ettiginiz-kiz/copertina.webp">
+<link rel="preload" as="image" href="i-miei-cinque-gradini/copertina.webp">
 <style>
 /* One light look, like the rest of Handemiyy: pearl and champagne, a photo of Hande behind the book, the cover in front.
    The page has two views on the same scroll: the book (cover, actions, story, contents) and the reader (one chapter).
@@ -96,6 +96,12 @@ body.reading .bg { display: none; }
 .sec-title { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 600 12px/1.2 var(--font-caps); letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink); }
 .sec-title::before, .sec-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(195, 154, 85, 0), rgba(195, 154, 85, .65)); }
 .sec-title::after { transform: scaleX(-1); }
+.shelf { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 6px; scroll-snap-type: x mandatory; }
+.sh-book { flex: 0 0 112px; scroll-snap-align: start; display: grid; gap: 8px; text-decoration: none; color: var(--ink-2); text-align: center; font: 500 13px/1.3 var(--font-text); }
+.sh-book img { width: 112px; height: 168px; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px rgba(66, 48, 36, .18); border: 2px solid transparent; transition: transform .2s; }
+.sh-book:hover img { transform: translateY(-3px); }
+.sh-book.cur img { border-color: var(--gold); }
+.sh-book.cur span { color: var(--accent-ink); font-weight: 600; }
 .diamond { display: inline-block; width: 6px; height: 6px; transform: rotate(45deg); background: var(--gold); }
 
 /* ---------- the book ---------- */
@@ -370,11 +376,11 @@ body.reading .bg { display: none; }
 
     <article class="book" aria-labelledby="b-title">
       <button type="button" class="cover" id="b-cover" data-t-aria="zoom">
-        <img src="terk-ettiginiz-kiz/copertina.webp" srcset="terk-ettiginiz-kiz/copertina-360.webp 360w, terk-ettiginiz-kiz/copertina.webp 720w" sizes="(min-width: 900px) 250px, 54vw" width="720" height="1080" alt="" id="b-cover-img">
+        <img src="i-miei-cinque-gradini/copertina.webp" srcset="i-miei-cinque-gradini/copertina-360.webp 360w, i-miei-cinque-gradini/copertina.webp 720w" sizes="(min-width: 900px) 250px, 54vw" width="720" height="1080" alt="" id="b-cover-img">
       </button>
       <div class="book-card card">
         <p class="meta" id="b-meta"></p>
-        <h1 class="b-title" id="b-title">Terk Ettiğiniz Kız</h1>
+        <h1 class="b-title" id="b-title">I miei cinque gradini</h1>
         <p class="b-sub" id="b-sub"></p>
         <div class="prog" id="b-prog" hidden><div class="prog-bar"><i></i></div><p></p></div>
         <div class="actions">
@@ -385,6 +391,11 @@ body.reading .bg { display: none; }
         <ul class="times" id="b-times"></ul>
       </div>
     </article>
+
+    <section class="block card" aria-labelledby="h-shelf">
+      <h2 class="sec-title" id="h-shelf" data-t="shelf"></h2>
+      <div class="shelf" id="b-shelf"></div>
+    </section>
 
     <section class="block card" aria-labelledby="h-story">
       <h2 class="sec-title" id="h-story" data-t="story"></h2>
@@ -517,17 +528,40 @@ body.reading .bg { display: none; }
   const icon = (id, f) => '<svg class="i' + (f ? ' f' : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
 
   /* ---------- the novel: chapters, sizes and files are written here by the build script ---------- */
-  const FACTS = /*BOOK-FACTS*/{"id":"terk-ettiginiz-kiz","words":{"it":35016,"tr":26205},"chars":{"it":[10284,11704,10278,10305,9659,10122,9045,10051,10209,9987,10010,7775,8953,10815,8627,8597,9965,13340,16663,9675],"tr":[9374,10770,9252,9565,9054,9500,8757,8967,9528,9347,9209,7235,8471,10126,8043,8161,9240,12381,15263,8838]},"chapters":{"it":[["Capitolo 1","La valigia color miele"],["Capitolo 2","Quattro persone al cancello"],["Capitolo 3","La stanza sul cortile"],["Capitolo 4","Un posto a tavola"],["Capitolo 5","Il rumore del legno"],["Capitolo 6","Trentaquattro candeline"],["Capitolo 7","La Casa dei Tigli"],["Capitolo 8","La fotografia sul tavolo"],["Capitolo 9","La riga sotto la firma"],["Capitolo 10","Le parole della febbre"],["Capitolo 11","Le casse vuote"],["Capitolo 12","Il viaggio di Ayla"],["Capitolo 13","Il nome sullo schermo"],["Capitolo 14","Quello che si può perdere"],["Capitolo 15","Non firmare per paura"],["Capitolo 16","La sera delle nove"],["Capitolo 17","La figlia maggiore"],["Capitolo 18","Quando potevate tornare"],["Capitolo 19","Le chiavi sul tavolo"],["Capitolo 20","Questa volta dentro"]],"tr":[["Bölüm 1","Bal Rengi Bavul"],["Bölüm 2","Kapıdaki Dört Kişi"],["Bölüm 3","Avluya Bakan Oda"],["Bölüm 4","Sofrada Bir Yer"],["Bölüm 5","Tahtanın Sesi"],["Bölüm 6","Otuz Dört Mum"],["Bölüm 7","Ihlamurlar Evi"],["Bölüm 8","Masadaki Fotoğraf"],["Bölüm 9","İmzanın Altındaki Satır"],["Bölüm 10","Ateşin Söyledikleri"],["Bölüm 11","Boş Sandıklar"],["Bölüm 12","Ayla'nın Yolculuğu"],["Bölüm 13","Ekrandaki İsim"],["Bölüm 14","Kaybedilebilecekler"],["Bölüm 15","Korkudan İmza Atma"],["Bölüm 16","Akşam Saat Dokuz"],["Bölüm 17","Büyük Kız"],["Bölüm 18","Dönebileceğiniz Zaman"],["Bölüm 19","Masadaki Anahtarlar"],["Bölüm 20","Bu Kez İçeride"]]},"files":{"it":{"pdf":["Terk_Ettiginiz_Kiz_italiano.pdf","1,1 MB"],"epub":["Terk_Ettiginiz_Kiz_italiano.epub","357 KB"],"docx":["Terk_Ettiginiz_Kiz_italiano.docx","393 KB"]},"tr":{"pdf":["Terk_Ettiginiz_Kiz_turkce.pdf","1,1 MB"],"epub":["Terk_Ettiginiz_Kiz_turkce.epub","358 KB"],"docx":["Terk_Ettiginiz_Kiz_turkce.docx","393 KB"]}}}/*END-BOOK-FACTS*/;
+  const FACTS_TERK = /*BOOK-FACTS*/{"id":"terk-ettiginiz-kiz","words":{"it":35016,"tr":26205},"chars":{"it":[10284,11704,10278,10305,9659,10122,9045,10051,10209,9987,10010,7775,8953,10815,8627,8597,9965,13340,16663,9675],"tr":[9374,10770,9252,9565,9054,9500,8757,8967,9528,9347,9209,7235,8471,10126,8043,8161,9240,12381,15263,8838]},"chapters":{"it":[["Capitolo 1","La valigia color miele"],["Capitolo 2","Quattro persone al cancello"],["Capitolo 3","La stanza sul cortile"],["Capitolo 4","Un posto a tavola"],["Capitolo 5","Il rumore del legno"],["Capitolo 6","Trentaquattro candeline"],["Capitolo 7","La Casa dei Tigli"],["Capitolo 8","La fotografia sul tavolo"],["Capitolo 9","La riga sotto la firma"],["Capitolo 10","Le parole della febbre"],["Capitolo 11","Le casse vuote"],["Capitolo 12","Il viaggio di Ayla"],["Capitolo 13","Il nome sullo schermo"],["Capitolo 14","Quello che si può perdere"],["Capitolo 15","Non firmare per paura"],["Capitolo 16","La sera delle nove"],["Capitolo 17","La figlia maggiore"],["Capitolo 18","Quando potevate tornare"],["Capitolo 19","Le chiavi sul tavolo"],["Capitolo 20","Questa volta dentro"]],"tr":[["Bölüm 1","Bal Rengi Bavul"],["Bölüm 2","Kapıdaki Dört Kişi"],["Bölüm 3","Avluya Bakan Oda"],["Bölüm 4","Sofrada Bir Yer"],["Bölüm 5","Tahtanın Sesi"],["Bölüm 6","Otuz Dört Mum"],["Bölüm 7","Ihlamurlar Evi"],["Bölüm 8","Masadaki Fotoğraf"],["Bölüm 9","İmzanın Altındaki Satır"],["Bölüm 10","Ateşin Söyledikleri"],["Bölüm 11","Boş Sandıklar"],["Bölüm 12","Ayla'nın Yolculuğu"],["Bölüm 13","Ekrandaki İsim"],["Bölüm 14","Kaybedilebilecekler"],["Bölüm 15","Korkudan İmza Atma"],["Bölüm 16","Akşam Saat Dokuz"],["Bölüm 17","Büyük Kız"],["Bölüm 18","Dönebileceğiniz Zaman"],["Bölüm 19","Masadaki Anahtarlar"],["Bölüm 20","Bu Kez İçeride"]]},"files":{"it":{"pdf":["Terk_Ettiginiz_Kiz_italiano.pdf","1,1 MB"],"epub":["Terk_Ettiginiz_Kiz_italiano.epub","357 KB"],"docx":["Terk_Ettiginiz_Kiz_italiano.docx","393 KB"]},"tr":{"pdf":["Terk_Ettiginiz_Kiz_turkce.pdf","1,1 MB"],"epub":["Terk_Ettiginiz_Kiz_turkce.epub","358 KB"],"docx":["Terk_Ettiginiz_Kiz_turkce.docx","393 KB"]}}}/*END-BOOK-FACTS*/;
+  const FACTS_GRADINI = {"id":"i-miei-cinque-gradini","words":{"it":15318,"tr":11765},"chars":{"it":[5536,4867,4478,4138,4156,4591,3924,4036,3917,3617,4136,3585,3809,4048,4376,4026,5043,3908,4659,13036],"tr":[4969,4363,4039,3743,3788,4245,3521,3751,3590,3342,3902,3323,3427,3738,3865,3641,4649,3554,4199,11938]},"chapters":{"it":[["Capitolo 1","La valigia grigia"],["Capitolo 2","Il tasto rosso"],["Capitolo 3","Un numero di pratica"],["Capitolo 4","La seconda tazza"],["Capitolo 5","La libreria in fondo alla strada"],["Capitolo 6","Il colore sul pollice"],["Capitolo 7","Londra senza ombrello"],["Capitolo 8","La sala che volevano abbattere"],["Capitolo 9","La pagina peggiore"],["Capitolo 10","Cose che non si possono riavvolgere"],["Capitolo 11","Quello che non si mostra"],["Capitolo 12","Milano e il temporale"],["Capitolo 13","Una cassetta nuova"],["Capitolo 14","La stanza grande"],["Capitolo 15","Il cinema delle stelle storte"],["Capitolo 16","La frase interrotta"],["Capitolo 17","La voce senza nastro"],["Capitolo 18","Il prezzo delle cose vecchie"],["Capitolo 19","Prima di chiudere"],["Capitolo 20","Lo stesso posto"]],"tr":[["Bölüm 1","Gri Valiz"],["Bölüm 2","Kırmızı Düğme"],["Bölüm 3","Bir Dosya Numarası"],["Bölüm 4","İkinci Fincan"],["Bölüm 5","Sokağın Sonundaki Kitapçı"],["Bölüm 6","Başparmaktaki Boya"],["Bölüm 7","Şemsiyesiz Londra"],["Bölüm 8","Yıkmak İstedikleri Salon"],["Bölüm 9","En Kötü Sayfa"],["Bölüm 10","Geri Sarılamayan Şeyler"],["Bölüm 11","Gösterilmeyen"],["Bölüm 12","Milano ve Fırtına"],["Bölüm 13","Yeni Bir Kaset"],["Bölüm 14","Büyük Oda"],["Bölüm 15","Eğri Yıldızlar Sineması"],["Bölüm 16","Yarım Kalan Cümle"],["Bölüm 17","Bantsız Ses"],["Bölüm 18","Eski Şeylerin Bedeli"],["Bölüm 19","Kapatmadan Önce"],["Bölüm 20","Aynı Yer"]]},"files":{"it":{"pdf":["I_miei_cinque_gradini_italiano.pdf","333 KB"],"epub":["I_miei_cinque_gradini_italiano.epub","152 KB"],"docx":["I_miei_cinque_gradini_italiano.docx","141 KB"]},"tr":{"pdf":["Benim_Bes_Basamagim_turkce.pdf","334 KB"],"epub":["Benim_Bes_Basamagim_turkce.epub","153 KB"],"docx":["Benim_Bes_Basamagim_turkce.docx","143 KB"]}}};
   // the narration recorded with Suno: per language, the parts of each chapter (k of n), the units they read and their length
   const AUDIO = /*AUDIO*/{"it":[],"tr":[]};
-  const BOOK = {
-    id: 'terk-ettiginiz-kiz', dir: 'terk-ettiginiz-kiz/', title: 'Terk Ettiğiniz Kız',
-    sub: { it: 'La ragazza che avete abbandonato', tr: '' },
-    blurb: {
-      it: 'A quattro anni Hande viene lasciata alla Casa dei Tigli con una valigia color miele e una fibbia che non chiude. Trent’anni dopo, al cancello della casa dove lavora, si presentano quattro persone in cerca di un lavoro e di un tetto: un padre, una madre, due sorelle. Sono la famiglia che quella sera non è tornata.',
-      tr: 'Hande dört yaşındayken, tokası kapanmayan bal rengi bir bavulla Ihlamurlar Evi’ne bırakılır. Otuz yıl sonra, çalıştığı evin kapısına iş ve kalacak yer arayan dört kişi gelir: bir baba, bir anne, iki kız kardeş. Onlar, o akşam geri dönmeyen ailesidir.',
+  // the shelf: every novel has its folder (cover, it.json, tr.json, downloads); ?libro=<id> opens one
+  const LIBRARY = [
+    {
+      id: 'i-miei-cinque-gradini', dir: 'i-miei-cinque-gradini/', facts: FACTS_GRADINI,
+      title: { it: 'I miei cinque gradini', tr: 'Benim Beş Basamağım' },
+      sub: { it: 'Benim Beş Basamağım', tr: 'I miei cinque gradini' },
+      blurb: {
+        it: 'All’aeroporto di Parigi Hande ed Elia si scambiano per sbaglio due valigie identiche. Lei trova il diario di lui, lui le cassette su cui lei parla quando crede di essere sola. Per settimane si cercano tra Parigi, Londra, Milano e Istanbul senza conoscere nemmeno il nome dell’altro, mentre imparano a conoscersi attraverso le parole che nessuno avrebbe dovuto sentire. Finché un indizio li porta in un cortile a Kuzguncuk: cinque gradini, una panchina blu e un sole di ceramica a cui manca un raggio.',
+        tr: 'Paris havalimanında Hande ile Elia birbirinin aynısı iki valizi yanlışlıkla değiştirir. Hande onun günlüğünü bulur, Elia ise Hande’nin yalnız olduğunu sandığında konuştuğu kasetleri. Haftalarca Paris, Londra, Milano ve İstanbul arasında, birbirlerinin adını bile bilmeden birbirlerini ararlar; kimsenin duymaması gereken sözler aracılığıyla birbirlerini tanırlar. Ta ki bir ipucu onları Kuzguncuk’ta bir avluya götürene dek: beş basamak, mavi bir bank ve bir ışını eksik seramik bir güneş.',
+      },
     },
-  };
+    {
+      id: 'terk-ettiginiz-kiz', dir: 'terk-ettiginiz-kiz/', facts: FACTS_TERK, title: 'Terk Ettiğiniz Kız',
+      sub: { it: 'La ragazza che avete abbandonato', tr: '' },
+      blurb: {
+        it: 'A quattro anni Hande viene lasciata alla Casa dei Tigli con una valigia color miele e una fibbia che non chiude. Trent’anni dopo, al cancello della casa dove lavora, si presentano quattro persone in cerca di un lavoro e di un tetto: un padre, una madre, due sorelle. Sono la famiglia che quella sera non è tornata.',
+        tr: 'Hande dört yaşındayken, tokası kapanmayan bal rengi bir bavulla Ihlamurlar Evi’ne bırakılır. Otuz yıl sonra, çalıştığı evin kapısına iş ve kalacak yer arayan dört kişi gelir: bir baba, bir anne, iki kız kardeş. Onlar, o akşam geri dönmeyen ailesidir.',
+      },
+    },
+  ];
+  const BOOK = LIBRARY.find((b) => b.id === new URLSearchParams(location.search).get('libro')) || LIBRARY[0];
+  const FACTS = BOOK.facts;
+  const titleOf = (b, lg) => (typeof b.title === 'string' ? b.title : b.title[lg]);
+  { // the page is written with the first novel's cover: swap it when another one is open
+    const cv = document.getElementById('b-cover-img');
+    if (cv && cv.getAttribute('src').indexOf(BOOK.dir) !== 0) {
+      cv.src = BOOK.dir + 'copertina.webp';
+      cv.srcset = BOOK.dir + 'copertina-360.webp 360w, ' + BOOK.dir + 'copertina.webp 720w';
+    }
+  }
   const NCH = FACTS.chapters.it.length;
   const NB = { it: ['Dal quaderno blu', 'Dal quaderno blu · ultima pagina'], tr: ['Mavi defterden', 'Mavi defterden · son sayfa'] };
   const RATES = [0.8, 0.9, 1, 1.1, 1.25, 1.5];
@@ -537,7 +571,7 @@ body.reading .bg { display: none; }
   const T = {
     it: {
       listenTr: 'Ascolta in turco', audioChapter: 'Capitolo', audioPart: 'Parte', audioOpen: 'Apri su Suno', audioPrev: 'Parte precedente', audioNext: 'Parte successiva', audioOf: 'di',
-      games: 'Giochi', title: 'Romanzi', langLabel: 'Lingua',
+      games: 'Giochi', title: 'Romanzi', langLabel: 'Lingua', shelf: 'La libreria',
       meta: (n) => 'Romanzo · ' + n + ' capitoli',
       read: 'Inizia a leggere', readOn: 'Continua a leggere', readAgain: 'Rileggi dall’inizio',
       listen: 'Ascolta', download: 'Scarica',
@@ -572,7 +606,7 @@ body.reading .bg { display: none; }
     },
     tr: {
       listenTr: 'Türkçe dinle', audioChapter: 'Bölüm', audioPart: 'Kısım', audioOpen: 'Suno’da aç', audioPrev: 'Önceki kısım', audioNext: 'Sonraki kısım', audioOf: '/',
-      games: 'Oyunlar', title: 'Romanlar', langLabel: 'Dil',
+      games: 'Oyunlar', title: 'Romanlar', langLabel: 'Dil', shelf: 'Kitaplık',
       meta: (n) => 'Roman · ' + n + ' bölüm',
       read: 'Okumaya başla', readOn: 'Okumaya devam et', readAgain: 'Baştan oku',
       listen: 'Dinle', download: 'İndir',
@@ -709,8 +743,9 @@ body.reading .bg { display: none; }
     $$('[data-t]').forEach((n) => { n.textContent = t(n.dataset.t); });
     $$('[data-t-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.dataset.tAria)); });
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    $('#b-cover-img').alt = BOOK.title;
-    $('#lb-img').alt = BOOK.title;
+    $('#b-cover-img').alt = titleOf(BOOK, lang);
+    $('#lb-img').alt = titleOf(BOOK, lang);
+    $('#b-title').textContent = titleOf(BOOK, lang);
   }
   function renderBook() {
     applyLang();
@@ -718,6 +753,7 @@ body.reading .bg { display: none; }
     const sub = BOOK.sub[lang];
     $('#b-sub').textContent = sub; $('#b-sub').hidden = !sub;
     $('#b-blurb').textContent = BOOK.blurb[lang];
+    renderShelf();
     const p = pos();
     const prog = $('#b-prog');
     prog.hidden = !p;
@@ -744,6 +780,14 @@ body.reading .bg { display: none; }
     $('#b-audio-tip').hidden = !nrec;
     $('#b-audio-voice').textContent = t('audioVoice');
     $('#b-audio-voice').hidden = !nrec;
+  }
+  function renderShelf() {
+    $('#b-shelf').innerHTML = LIBRARY.map((b) => {
+      const cur = b.id === BOOK.id;
+      return '<a class="sh-book' + (cur ? ' cur' : '') + '" href="?libro=' + b.id + '"' + (cur ? ' aria-current="page"' : '') + '>' +
+        '<img src="' + b.dir + 'copertina-360.webp" width="360" height="540" alt="" loading="lazy" decoding="async">' +
+        '<span>' + esc(titleOf(b, lang)) + '</span></a>';
+    }).join('');
   }
   function renderToc(list) {
     const p = pos();
@@ -828,7 +872,7 @@ body.reading .bg { display: none; }
     }
     root.append(frag);
     renderChapterEnd();
-    document.title = ch.n + ' · ' + BOOK.title;
+    document.title = ch.n + ' · ' + titleOf(BOOK, lang);
     marked = null;
   }
   function renderChapterEnd() {
@@ -1183,7 +1227,7 @@ body.reading .bg { display: none; }
     const ch = R.data.ch[A.ch];
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: ch.n + ' · ' + ch.t, artist: BOOK.title, album: 'Handemiyy · ' + t('title'),
+        title: ch.n + ' · ' + ch.t, artist: titleOf(BOOK, lang), album: 'Handemiyy · ' + t('title'),
         artwork: [{ src: new URL(BOOK.dir + 'copertina.jpg', location.href).href, sizes: '1024x1536', type: 'image/jpeg' }],
       });
     } catch (e) { /* the lock screen shows the page's own title */ }

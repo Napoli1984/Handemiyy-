@@ -24,7 +24,7 @@ Il **Tennis 3D** si gioca nella pagina `tennis/`: Handemiyy sfida cinque rivali 
 
 **Freccette** è il gioco del bar di notte, nella pagina `freccette/`: 501 (con la chiusura sul doppio se vuoi), Cricket e Giro del mondo. Si tiene premuto per mirare e si lascia per lanciare: la mano è più ferma dopo un attimo, ma se aspetti troppo trema. Si gioca contro Sofia (facile), Marco (normale) ed Elif (difficile), anche tutti e tre insieme, da 2 a 4 sullo stesso telefono oppure online. Nella cornice sul muro si mette una foto di Hande, e ogni partita finita regala una bustina per l'album.
 
-Nella sezione **Romanzi**, nella pagina `romanzi/`, c'è *Terk Ettiğiniz Kız*, il romanzo in venti capitoli con la sua locandina in copertina: si legge un capitolo alla volta in italiano o in turco e si scarica in PDF, EPUB o Word. Il segnalibro si salva da solo.
+Nella sezione **Romanzi**, nella pagina `romanzi/`, ci sono *I miei cinque gradini* (in turco *Benim Beş Basamağım*) e *Terk Ettiğiniz Kız*, due romanzi in venti capitoli che si scelgono dalla libreria in cima alla pagina: si legge un capitolo alla volta in italiano o in turco e si scarica in PDF, EPUB o Word. Il segnalibro si salva da solo.
 
 Nell'**Album delle figurine** ogni foto di Hande è una figurina, in 21 pagine: ogni partita finita, a qualsiasi gioco, regala una bustina da cinque, ce n'è una in regalo ogni giorno, e le foto vinte nei giochi si incollano da sole. Con quattro doppie si prende una figurina che manca, e ogni pagina completa vale un'altra bustina.
 
