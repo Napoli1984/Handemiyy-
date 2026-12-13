@@ -142,6 +142,7 @@ button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#energy.full,#pop.show{animation-duration:.01s}}
 </style>
 <link rel="stylesheet" href="../atelier.css?v=iris1">
+<link rel="stylesheet" href="../games.css?v=1">
 </head>
 <body>
 <script>window.HM_ALBUM="../";</script>
@@ -287,7 +288,7 @@ var scene=new THREE.Scene();
   x.fillStyle=g; x.fillRect(0,0,4,256); scene.background=new THREE.CanvasTexture(c);
 })();
 var camera=new THREE.PerspectiveCamera(60,1,0.1,300);
-scene.add(new THREE.HemisphereLight(0xfff4e6,0x4b8f93,0.78));
+scene.add(new THREE.HemisphereLight(0xfff6ec,0x699fc8,0.83));
 var sun=new THREE.DirectionalLight(0xffdcab,0.8); sun.position.set(-13,13,-6); scene.add(sun); scene.add(sun.target);
 var wide=(window.innerWidth||400)>900;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -308,8 +309,8 @@ function flat(w,d,m,y){var o=mesh(new THREE.PlaneGeometry(w,d),m,0,y,0); o.rotat
 
 /* --- il campo della foto: blu al centro, verde petrolio intorno --- */
 var SX=10.5, ZB=-(L+9.5), ZF=L+9;
-flat(260,260,new THREE.MeshLambertMaterial({map:grain("#2c6c72",60)}),-0.03);
-flat(2*DW,2*L,new THREE.MeshLambertMaterial({map:grain("#2f63b0",7)}),0);
+flat(260,260,new THREE.MeshLambertMaterial({map:grain("#167d80",60)}),-0.03);
+flat(2*DW,2*L,new THREE.MeshLambertMaterial({map:grain("#3659b4",7)}),0);
 var white=mat(0xffffff);
 function line(x,z,w,d){var o=box(w,0.02,d,white,x,0.012,z,false); o.receiveShadow=true;}
 line(0,L,2*DW+0.09,0.09); line(0,-L,2*DW+0.09,0.09);

@@ -95,6 +95,7 @@ button,input{font-family:inherit}
 }
 </style>
 <link rel="stylesheet" href="../atelier.css?v=iris1">
+<link rel="stylesheet" href="../games.css?v=1">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -559,7 +560,7 @@ function drawBoardPanel(){
   if(L.land){const c=L.chalk;ctx.save();ctx.fillStyle='rgba(0,0,0,.45)';ctx.filter='blur(10px)';ctx.fillRect(c.x+c.w*.12,c.y+c.h*.16,c.w*.86,c.h*.84);ctx.restore();ctx.drawImage(IM.chalk,c.x,c.y,c.w,c.h)}
   else{const s=L.strip;const t=s.h*.075;
     ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;let g=ctx.createLinearGradient(s.x,s.y,s.x,s.y+s.h);g.addColorStop(0,'#6a3e1e');g.addColorStop(.5,'#4a2a13');g.addColorStop(1,'#331b0b');ctx.fillStyle=g;rr(ctx,s.x,s.y,s.w,s.h,8);ctx.fill();ctx.restore();
-    g=ctx.createRadialGradient(s.x+s.w/2,s.y,s.h*.1,s.x+s.w/2,s.y+s.h/2,s.w*.7);g.addColorStop(0,'#3b3a33');g.addColorStop(1,'#1e1f1b');ctx.fillStyle=g;rr(ctx,s.x+t,s.y+t,s.w-2*t,s.h-2*t,4);ctx.fill()}
+    g=ctx.createRadialGradient(s.x+s.w/2,s.y,s.h*.1,s.x+s.w/2,s.y+s.h/2,s.w*.7);g.addColorStop(0,'#303a6a');g.addColorStop(1,'#0c112d');ctx.fillStyle=g;rr(ctx,s.x+t,s.y+t,s.w-2*t,s.h-2*t,4);ctx.fill()}
 }
 function drawScores(){
   const a=slateArea();ctx.save();ctx.beginPath();ctx.rect(a.x-4,a.y-4,a.w+8,a.h+8);ctx.clip();
@@ -571,6 +572,10 @@ function drawScores(){
     else{ct(T('atBar')+' '+T('modes3').join(' · '),a.x+a.w/2,a.y+a.h*.38,a.h*.12,'center',PAT.b,a.w*.95);BOTS.forEach((b,i)=>drawAv(b.key,a.x+a.w*(.3+i*.2),a.y+a.h*.72,a.h*.12))}
     ctx.restore();return}
   const n=G.ps.length,cur=G.cur;const colX=i=>a.x+a.w*((i+.5)/n),cw=a.w/n;
+  // Soft spotlight under the active player's score.
+  const light=ctx.createLinearGradient(0,a.y,0,a.y+a.h);
+  light.addColorStop(0,'rgba(146,195,255,.21)');light.addColorStop(1,'rgba(140,126,255,.04)');
+  ctx.fillStyle=light;rr(ctx,colX(cur)-cw*.47,a.y+2,cw*.94,a.h-4,9);ctx.fill();
   const pat=i=>i===cur?PAT.g:PAT.w;
   const header=(i,y,fs)=>{const x=colX(i);ct(shortName(G.ps[i]),x,y,fs,'center',PAT.w,cw*.92);if(i===cur)cline(x-cw*.36,y+fs*.75,x+cw*.36,y+fs*.75,2,PAT.g)};
   const seps=(y0,y1)=>{for(let i=1;i<n;i++)cline(a.x+cw*i,y0,a.x+cw*i,y1,1.4)};

@@ -110,7 +110,7 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
   --uc-ambra: #d4950f; --uc-ambra-hi: #f7cd55; --uc-ambra-lo: #7d5104;
   --uc-ink: #fff; --uc-edge: transparent; --uc-edge-k: 0; --uc-ph-ring: 0 0 0 0 transparent; --uc-ph-r: 5cqw; --uc-tex: none;
 }
-/* Avorio: ivory and champagne gold, the model a new player starts with */
+/* Avorio: ivory and champagne gold */
 [data-deck="avorio"] {
   --sp-bg: radial-gradient(circle at 50% 42%, #fff 0, #f6e7c4 30%, #dcbf86 70%, #b8914e 100%); --sp-ink: #6e4f24;
   --bk-bg: #fbf6ec;
@@ -131,7 +131,7 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
   --uc-ink: #fff; --uc-edge: #ead3a2; --uc-edge-k: .017; --uc-ph-ring: 0 0 0 .6cqw rgba(255, 250, 240, .95); --uc-ph-r: 4cqw; --uc-tex: none;
 }
 /* Damasco, Art deco, Marmo: card backs painted with ChatGPT, with the gold H in the middle */
-[data-deck="damasco"], [data-deck="deco"], [data-deck="marmo"] {
+[data-deck="zaffiro"], [data-deck="damasco"], [data-deck="deco"], [data-deck="marmo"] {
   --sp-bg: radial-gradient(circle at 50% 42%, #fff 0, #f6e7c4 30%, #dcbf86 70%, #b8914e 100%); --sp-ink: #6e4f24;
   --bk-size: 100% 100%; --bk-pos: 0 0;
   --bk-fr-inset: 0; --bk-fr-border: 0 solid transparent; --bk-fr-radius: 0; --bk-fr-bg: none; --bk-fr-shadow: none; --bk-fr-op: 0;
@@ -3418,6 +3418,7 @@ body:not(.on-home) .petals { display: none; }
 .home .hunt-art img { width: 86px; height: auto; }
 </style>
 <link rel="stylesheet" href="atelier.css?v=iris1">
+<link rel="stylesheet" href="games.css?v=1">
 </head>
 <body>
 <div id="gate" class="gate" hidden>
@@ -4762,8 +4763,8 @@ body:not(.on-home) .petals { display: none; }
       deckLabel: 'Le carte', deckChange: 'Cambia', deckRowLabel: 'Le carte: {name}. Cambia modello',
       deckPickTitle: 'Scegli le carte', deckPickSub: 'Valgono per Memory e Ultima carta.', deckDone: 'Fatto',
       deckLocked: 'Trova il tesoro per sbloccarle', aDeck: 'Carte {name}',
-      deckNames: { avorio: 'Avorio', damasco: 'Damasco', deco: 'Art déco', marmo: 'Marmo', classico: 'Classico', polaroid: 'Polaroid', cipria: 'Cipria', notte: 'Notte', nazar: 'Nazar', oro: 'Oro' },
-      deckDescs: { avorio: 'Avorio e oro chiaro', damasco: "Ricami d'oro su avorio", deco: "Ventagli d'oro anni Venti", marmo: "Marmo bianco e vene d'oro", classico: 'Vino e oro', polaroid: 'Si sviluppano quando le giri', cipria: 'Rosa con i fiocchi', notte: 'Blu notte e stelle', nazar: "L'occhio portafortuna", oro: 'Il premio del tesoro' },
+      deckNames: { zaffiro: 'Zaffiro', avorio: 'Avorio', damasco: 'Damasco', deco: 'Art déco', marmo: 'Marmo', classico: 'Classico', polaroid: 'Polaroid', cipria: 'Cipria', notte: 'Notte', nazar: 'Nazar', oro: 'Oro' },
+      deckDescs: { zaffiro: 'Blu notte, oro e ametiste', avorio: 'Avorio e oro chiaro', damasco: "Ricami d'oro su avorio", deco: "Ventagli d'oro anni Venti", marmo: "Marmo bianco e vene d'oro", classico: 'Vino e oro', polaroid: 'Si sviluppano quando le giri', cipria: 'Rosa con i fiocchi', notte: 'Blu notte e stelle', nazar: "L'occhio portafortuna", oro: 'Il premio del tesoro' },
       // ---- online ----
       netPlayOnline: 'Gioca online con gli amici', netLabel: 'Gioca online', netTitle: 'Gioca online',
       netLeadCreate: 'Crea una stanza per {game} e manda il link agli amici: potete giocare da 2 a 4, ognuno sul suo telefono.',
@@ -5148,8 +5149,8 @@ body:not(.on-home) .petals { display: none; }
       deckLabel: 'Kartlar', deckChange: 'Değiştir', deckRowLabel: 'Kartlar: {name}. Modeli değiştir',
       deckPickTitle: 'Kartlarını seç', deckPickSub: 'Memory ve Son Kart için geçerli.', deckDone: 'Tamam',
       deckLocked: 'Açmak için hazineyi bul', aDeck: '{name} kartlar',
-      deckNames: { avorio: 'Fildişi', damasco: 'Damask', deco: 'Art Deco', marmo: 'Mermer', classico: 'Klasik', polaroid: 'Polaroid', cipria: 'Pudra', notte: 'Gece', nazar: 'Nazar', oro: 'Altın' },
-      deckDescs: { avorio: 'Fildişi ve açık altın', damasco: 'Fildişi üstüne altın işleme', deco: 'Yirmilerin altın yelpazeleri', marmo: 'Beyaz mermer, altın damarlar', classico: 'Bordo ve altın', polaroid: 'Çevirince fotoğraf belirir', cipria: 'Fiyonklu pembe', notte: 'Gece mavisi ve yıldızlar', nazar: 'Uğur getiren göz', oro: 'Hazinenin ödülü' },
+      deckNames: { zaffiro: 'Safir', avorio: 'Fildişi', damasco: 'Damask', deco: 'Art Deco', marmo: 'Mermer', classico: 'Klasik', polaroid: 'Polaroid', cipria: 'Pudra', notte: 'Gece', nazar: 'Nazar', oro: 'Altın' },
+      deckDescs: { zaffiro: 'Gece mavisi, altın ve ametist', avorio: 'Fildişi ve açık altın', damasco: 'Fildişi üstüne altın işleme', deco: 'Yirmilerin altın yelpazeleri', marmo: 'Beyaz mermer, altın damarlar', classico: 'Bordo ve altın', polaroid: 'Çevirince fotoğraf belirir', cipria: 'Fiyonklu pembe', notte: 'Gece mavisi ve yıldızlar', nazar: 'Uğur getiren göz', oro: 'Hazinenin ödülü' },
       // ---- çevrimiçi ----
       netPlayOnline: 'Arkadaşlarınla çevrimiçi oyna', netLabel: 'Çevrimiçi oyna', netTitle: 'Çevrimiçi oyna',
       netLeadCreate: '{game} için bir oda kur ve bağlantıyı arkadaşlarına gönder: 2 ile 4 kişi, herkes kendi telefonunda oynayabilir.',
@@ -5978,7 +5979,7 @@ body:not(.on-home) .petals { display: none; }
   /* ---------- card models ----------
      Every look is a set of CSS variables on [data-deck]: the page carries the player's choice (saved on this device), each
      preview in the chooser carries its own. "oro" is the treasure-hunt prize and stays closed until the hunt is done. */
-  const DECKS = ['avorio', 'damasco', 'deco', 'marmo', 'classico', 'polaroid', 'cipria', 'notte', 'nazar', 'oro'];
+  const DECKS = ['zaffiro', 'avorio', 'damasco', 'deco', 'marmo', 'classico', 'polaroid', 'cipria', 'notte', 'nazar', 'oro'];
   const I_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
   const I_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
   const deckOpen = (k) => k !== 'oro' || !!store.get('hm-goldback', false);
@@ -5987,7 +5988,7 @@ body:not(.on-home) .petals { display: none; }
     const d = store.get('hm-deck', null);
     if (DECKS.includes(d) && deckOpen(d)) return d;
     // players who had the gold backs switched on keep them
-    return store.get('hm-goldback', false) && store.get('hm-goldback-on', true) !== false ? 'oro' : 'avorio';
+    return store.get('hm-goldback', false) && store.get('hm-goldback-on', true) !== false ? 'oro' : 'zaffiro';
   })();
   let deckFrom = null;
   function applyDeck() {
@@ -9886,7 +9887,7 @@ body:not(.on-home) .petals { display: none; }
     for (let i = 0; i < 7; i++) { const m = new T.Mesh(new T.PlaneGeometry(1.4, .5), new T.MeshBasicMaterial({ color: new T.Color(5.5, 4.9, 4), side: T.DoubleSide })); m.position.set(0, 2.4, 10 - i * 4.4); m.rotation.x = Math.PI / 2; env.add(m); }
     for (const x of [-3.9, 3.9]) { const m = new T.Mesh(new T.PlaneGeometry(30, .6), new T.MeshBasicMaterial({ color: new T.Color(3, 2.3, 1.4), side: T.DoubleSide })); m.position.set(x, .4, 0); m.rotation.y = Math.PI / 2; env.add(m); }
     const pm = new T.PMREMGenerator(BW3.r); BW3.envRT = pm.fromScene(env, .04); S.environment = BW3.envRT.texture; pm.dispose();
-    S.add(new T.HemisphereLight(0xfff1dc, 0xb99a6c, .32));
+    S.add(new T.HemisphereLight(0xf1edff, 0x879edc, .42));
     const sun = new T.DirectionalLight(0xfff1dc, .42); sun.position.set(1.5, 6, 3); sun.target.position.set(0, 0, -7); S.add(sun, sun.target);
     const deck = BW3.deckLight = new T.SpotLight(0xfff0d6, 2.4, 7.5, .62, .55, 1.2); deck.position.set(0, 2.3, -11.55); deck.target.position.set(0, 0, -12.9); S.add(deck, deck.target);
 
@@ -9960,7 +9961,7 @@ body:not(.on-home) .petals { display: none; }
     bw3Plane(1.96, 2.85, ivory, 0, 1.025, BACK, 0, 0);
     bw3Plane(1.96, D - BACK, new T.MeshBasicMaterial({ color: bw3C(0x6e5434) }), 0, -.4, (D + BACK) / 2, -Math.PI / 2);
     const curtainImg = bwTex('curtain.jpg');
-    BW3.curtain = bw3Plane(1.96, .85, bw3Mat({ color: bw3C(0xf1e6d2), roughness: .95, map: curtainImg ? bw3Tex(curtainImg, [3, 1]) : null }), 0, .02, BACK + .02, 0, 0);
+    BW3.curtain = bw3Plane(1.96, .85, bw3Mat({ color: bw3C(0x454985), roughness: .88, map: curtainImg ? bw3Tex(curtainImg, [3, 1]) : null }), 0, .02, BACK + .02, 0, 0);
     // the photo: a soft copy and a sharp one, mixed as the pins fall
     const PW = 1.2, PH = 1.6, PY = 1.38;
     bw3Box(PW + .12, PH + .12, .05, gold, 0, PY, BACK + .03);
@@ -12832,7 +12833,7 @@ body:not(.on-home) .petals { display: none; }
     I: { n: 4, c: [[0, 1], [1, 1], [2, 1], [3, 1]] }, O: { n: 2, c: [[0, 0], [1, 0], [0, 1], [1, 1]] }, T: { n: 3, c: [[1, 0], [0, 1], [1, 1], [2, 1]] },
     S: { n: 3, c: [[1, 0], [2, 0], [0, 1], [1, 1]] }, Z: { n: 3, c: [[0, 0], [1, 0], [1, 1], [2, 1]] }, J: { n: 3, c: [[0, 0], [0, 1], [1, 1], [2, 1]] }, L: { n: 3, c: [[2, 0], [0, 1], [1, 1], [2, 1]] },
   };
-  const PP_COL = { I: ['#e4f7f0', '#86cdb5'], O: ['#fdf3d6', '#dcb767'], T: ['#f1e8fb', '#b29bdb'], S: ['#e9f4e0', '#9cc77f'], Z: ['#fce7ec', '#e59cb0'], J: ['#e6edfc', '#8fa8e3'], L: ['#feeadb', '#eba97f'] };
+  const PP_COL = { I: ['#78f6ff', '#007aab'], O: ['#ffed8a', '#df850a'], T: ['#d3a2ff', '#7138cb'], S: ['#8dffcd', '#048467'], Z: ['#ffa4c3', '#cc286b'], J: ['#abc8ff', '#3452d8'], L: ['#ffc698', '#e8581d'] };
   const ppEl = $('#pp');
   const PP_PHOTOS = PHOTOS.filter((p) => p.fh > p.fw * 1.15 && p.set !== 'locandine');
   let PP = null;
@@ -12995,8 +12996,8 @@ body:not(.on-home) .petals { display: none; }
     const gr = this.createRadialGradient(cx - s * .18, cy - s * .2, s * .05, cx, cy, r * 1.15);
     gr.addColorStop(0, '#ffffff'); gr.addColorStop(.38, c[0]); gr.addColorStop(1, c[1]);
     this.globalAlpha = a == null ? 1 : a;
-    this.fillStyle = gr; this.beginPath(); this.roundRect(x + 1, y + 1, s - 2, s - 2, s * .32); this.fill();
-    this.strokeStyle = 'rgba(176,138,72,.55)'; this.lineWidth = Math.max(1, s * .04); this.stroke();
+    this.fillStyle = gr; this.beginPath(); this.roundRect(x + 1, y + 1, s - 2, s - 2, s * .43); this.fill();
+    this.strokeStyle = 'rgba(255,255,255,.55)'; this.lineWidth = Math.max(1, s * .04); this.stroke();
     this.fillStyle = 'rgba(255,255,255,.75)'; this.beginPath(); this.ellipse(cx - s * .16, cy - s * .2, s * .14, s * .08, -.5, 0, Math.PI * 2); this.fill();
     this.globalAlpha = 1;
   }
@@ -13015,11 +13016,11 @@ body:not(.on-home) .petals { display: none; }
       c.restore();
     }
     const cur = c.createLinearGradient(0, 0, W, H);
-    cur.addColorStop(0, '#fffdf9'); cur.addColorStop(.5, '#f6eff8'); cur.addColorStop(1, '#f3ebe0');
+    cur.addColorStop(0, '#132044'); cur.addColorStop(.53, '#28215a'); cur.addColorStop(1, '#10456a');
     c.fillStyle = cur; c.fillRect(0, 0, W, cut);
     if (cut > 0 && cut < H) { c.fillStyle = 'rgba(201,164,105,.9)'; c.fillRect(0, cut - 1.5, W, 3); }
     // a faint grid
-    c.strokeStyle = 'rgba(201,164,105,.13)'; c.lineWidth = 1;
+    c.strokeStyle = 'rgba(201,221,255,.13)'; c.lineWidth = 1;
     for (let x = 1; x < PP_W; x++) { c.beginPath(); c.moveTo(x * s + .5, 0); c.lineTo(x * s + .5, cut); c.stroke(); }
     for (let y = 1; y < PP_H; y++) { if (y * s > cut) break; c.beginPath(); c.moveTo(0, y * s + .5); c.lineTo(W, y * s + .5); c.stroke(); }
     const bead = ppBead.bind(c);
@@ -13030,7 +13031,7 @@ body:not(.on-home) .petals { display: none; }
     } else if (!g.over) {
       // where it will land, and the piece itself
       const gy = ppGhostY(g);
-      c.strokeStyle = 'rgba(176,138,72,.55)'; c.lineWidth = 1.5; c.setLineDash([4, 3]);
+      c.strokeStyle = 'rgba(134,219,255,.9)'; c.lineWidth = 1.5; c.setLineDash([4, 3]);
       g.cur.c.forEach(([x, y]) => { const yy = gy + y; if (yy >= 0) { c.beginPath(); c.roundRect((g.cur.x + x) * s + 3, yy * s + 3, s - 6, s - 6, s * .28); c.stroke(); } });
       c.setLineDash([]);
       ppCells(g.cur).forEach(([x, y]) => { if (y >= 0) bead(x * s, y * s, s, g.cur.k); });
@@ -15120,19 +15121,19 @@ body:not(.on-home) .petals { display: none; }
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.W = W; g.H = H; g.R = Math.max(13, W * .062);
     const gr = c.createLinearGradient(0, 0, W, H);
-    gr.addColorStop(0, '#eef0f4'); gr.addColorStop(.2, '#c3c8d2'); gr.addColorStop(.38, '#f6f7fa'); gr.addColorStop(.5, '#b4bac6'); gr.addColorStop(.64, '#f1f2f6'); gr.addColorStop(.82, '#bfc4cf'); gr.addColorStop(1, '#e6e8ee');
+    gr.addColorStop(0, '#e7eaff'); gr.addColorStop(.2, '#a7b6e4'); gr.addColorStop(.38, '#fff3cd'); gr.addColorStop(.5, '#b5dbf5'); gr.addColorStop(.64, '#f5ecff'); gr.addColorStop(.82, '#b9afe3'); gr.addColorStop(1, '#fde6b5');
     c.fillStyle = gr; c.fillRect(0, 0, W, H);
     for (let k = 0; k < 1500; k++) { c.fillStyle = k % 2 ? 'rgba(255,255,255,.28)' : 'rgba(70,76,92,.16)'; c.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2.4, .7); }
     for (let k = 0; k < 70; k++) { c.fillStyle = 'rgba(255,255,255,' + (.35 + Math.random() * .5).toFixed(2) + ')'; const s = .8 + Math.random() * 1.8; c.fillRect(Math.random() * W, Math.random() * H, s, s); }
     const fam = getComputedStyle(document.body).getPropertyValue('--font-display') || 'serif';
     for (let i = 0; i < 9; i++) {
       const cx = ((i % 3) + .5) * W / 3, cy = (Math.floor(i / 3) + .5) * H / 3, rr = W * .1;
-      c.setLineDash([4, 4]); c.lineWidth = 1.4; c.strokeStyle = 'rgba(180,140,80,.55)';
+      c.setLineDash([4, 4]); c.lineWidth = 1.4; c.strokeStyle = 'rgba(72,63,145,.65)';
       c.beginPath(); c.arc(cx, cy, rr, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
-      c.fillStyle = 'rgba(160,122,60,.55)'; c.font = 'italic 600 ' + Math.round(W * .085) + 'px ' + fam; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = 'rgba(54,48,124,.84)'; c.font = 'italic 600 ' + Math.round(W * .085) + 'px ' + fam; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText('?', cx, cy + 1);
     }
-    c.fillStyle = 'rgba(140,104,52,.5)'; c.font = '700 ' + Math.round(W * .036) + 'px ' + (getComputedStyle(document.body).getPropertyValue('--font-caps') || 'serif');
+    c.fillStyle = 'rgba(49,42,110,.9)'; c.font = '700 ' + Math.round(W * .036) + 'px ' + (getComputedStyle(document.body).getPropertyValue('--font-caps') || 'serif');
     c.fillText(t('gvHint').toUpperCase().split('').join(' '), W / 2, H - W * .045);
     // what was already uncovered stays uncovered; half-scratched spots start again
     tk.grid.fill(0);
@@ -17653,10 +17654,10 @@ body:not(.on-home) .petals { display: none; }
       + TV_DOTS[n].map(([a, b]) => `<circle cx="${(a - .5) * s}" cy="${(b - .5) * s}" r="${s * .085}" fill="#4a3557"/>`).join('') + '</g></g>';
   }
   const TV_DEFS = '<defs><radialGradient id="tvc0" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f7f1f8"/><stop offset="1" stop-color="#cdbcda"/></radialGradient>'
-    + '<radialGradient id="tvc1" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#a796b8"/><stop offset=".45" stop-color="#5d4a6c"/><stop offset="1" stop-color="#271e30"/></radialGradient>'
+    + '<radialGradient id="tvc1" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8095e7"/><stop offset=".45" stop-color="#37418a"/><stop offset="1" stop-color="#101836"/></radialGradient>'
     + '<linearGradient id="tvdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="#efe4f3"/></linearGradient>'
-    + '<linearGradient id="tvpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d5935"/><stop offset="1" stop-color="#5c3418"/></linearGradient>'
-    + '<linearGradient id="tvpb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9ec"/><stop offset="1" stop-color="#ead9b8"/></linearGradient>'
+    + '<linearGradient id="tvpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5068b9"/><stop offset="1" stop-color="#142952"/></linearGradient>'
+    + '<linearGradient id="tvpb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff9ec"/><stop offset="1" stop-color="#eac98d"/></linearGradient>'
     + '<linearGradient id="tvfr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfb3"/><stop offset=".5" stop-color="#d9b46e"/><stop offset="1" stop-color="#f1d9a6"/></linearGradient>'
     + '<pattern id="tvwd" patternUnits="userSpaceOnUse" width="256" height="256"><image href="a/wood-dark.jpg" width="256" height="256" preserveAspectRatio="none"/></pattern>'
     + '<pattern id="tvwl" patternUnits="userSpaceOnUse" width="256" height="256"><image href="a/wood-light.jpg" width="256" height="256" preserveAspectRatio="none"/></pattern>'
