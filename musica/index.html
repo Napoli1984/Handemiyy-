@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Musica · Handemiyy</title>
 <meta name="description" content="La musica per Hande: tutti gli album di Fabio Schettino da ascoltare dentro il sito Handemiyy.">
-<meta name="theme-color" content="#f6ece1">
+<meta name="theme-color" content="#f6f8ff">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,24 +80,24 @@ h1 { margin: 2px 0 0; font: italic 700 clamp(40px, 11vw, 64px)/1 var(--display);
 #source div,.timeline,.keys {display:flex;align-items:center;justify-content:center;gap:12px}
 #source input,#seek {flex:1;min-width:0;accent-color:var(--wine)}
 #source input {border:1px solid var(--stroke);border-radius:14px;padding:12px;font:inherit;font-size:16px}
-#source small {color:#644654}
-#source button,.keys button {border:none;border-radius:30px;background:var(--berry);color:white;cursor:pointer;font:600 16px var(--ui);padding:12px 20px}
+#source small {color:#4f537a}
+#source button,.keys button {border:none;border-radius:30px;background:var(--action-fill);color:white;cursor:pointer;font:600 16px var(--ui);padding:12px 20px}
 .screen {min-height:200px}
-.screen.sound {aspect-ratio:auto;background:radial-gradient(ellipse at top,#853f59,#301728);color:#ffe8d9}
+.screen.sound {aspect-ratio:auto;background:radial-gradient(ellipse at top,#6351c5,#141b47);color:#ffedce}
 .screen.sound .disc {width:152px}
 .screen.sound.running .disc {animation:spin 6s linear infinite}
 #transport {display:grid;gap:10px;padding:0 12px}
 .timeline {font:500 14px var(--ui);font-variant-numeric:tabular-nums}
-.keys button {width:46px;height:46px;padding:11px;background:#f3e2e8;color:var(--wine)}
+.keys button {width:46px;height:46px;padding:11px;background:#e8eaff;color:var(--wine)}
 .keys button:disabled {opacity:.4;cursor:default}
 .keys svg {fill:currentColor;width:100%;height:100%}
-#toggle {width:58px;height:58px;background:var(--berry);color:white;padding:14px}
+#toggle {width:58px;height:58px;background:var(--action-fill);color:white;padding:14px}
 #notice,#external,#now {text-align:center;overflow-wrap:anywhere;color:var(--wine);font:600 16px/1.35 var(--ui);letter-spacing:0;text-transform:none;margin:0}
 #now:empty,#notice:empty {display:none}
 @media(prefers-reduced-motion:reduce){.screen.sound.running .disc{animation:none}}
 @media (prefers-reduced-motion: reduce) { .alb[aria-pressed="true"] .disc { animation: none; } }
 </style>
-<link rel="stylesheet" href="../atelier.css">
+<link rel="stylesheet" href="../atelier.css?v=iris1">
 </head>
 <body>
 <div class="wrap">
@@ -323,7 +323,7 @@ h1 { margin: 2px 0 0; font: italic 700 clamp(40px, 11vw, 64px)/1 var(--display);
     markTrack();
     screen.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     if (src.audio) {
-      screen.innerHTML = '<div class="disc" aria-hidden="true"><i style="--c:#facdd7">♫</i></div>';
+      screen.innerHTML = '<div class="disc" aria-hidden="true"><i style="--c:#ffe4a9">♫</i></div>';
       const node = audio = new Audio();
       node.onplaying = () => { if (node === audio) { clearTimeout(timer); notice.textContent = ''; state(true); } };
       node.onpause = node.onended = () => { if (node === audio) state(false); };
