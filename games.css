@@ -104,12 +104,6 @@
 #tv .tv-ck {filter:drop-shadow(0 2px 1.5px #14173f77)}
 #tv .tv-side .so-pt {font-variant-numeric:tabular-nums}
 /* Bowling and game shows */
-#app .bw-head {padding:max(9px,env(safe-area-inset-top)) 12px 6px; border-radius:0 0 18px 18px}
-#bw .bw-stage::after {background:radial-gradient(ellipse at 50% 52%,transparent 51%,#131a5359 100%)}
-#bw .bw-total {background:#fff1d2;border-color:#ffe4a0}
-#bw .bw-card {background:#f9fafff2;box-shadow:var(--panel-shadow)}
-#bw .bw-hint {background:#172251ed;color:white;border:1px solid #ffdc988c;border-radius:20px;box-shadow:0 8px 22px #151b4333}
-#bw .bw-hint b {color:#ffe7b0}
 #rw .rw-bg::after {background:linear-gradient(#e9ecffed 0%,#dce4ffab 42%,#20205924 69%,#121a42b5)}
 #rw .rw-board {background:var(--lacquer);box-shadow:0 0 0 2px #ffe3a2,0 8px 18px #17235345}
 #rw .rw-board .t:not(.L,.lit) {background:linear-gradient(145deg,#6dd2df,#4082ba 64%,#615fac)}
@@ -218,3 +212,23 @@
 #pk .pk-card.back,#so .so-card.back {background:#0b1236 url(a/back-zaffiro.webp) center/100% 100%;box-shadow:0 1px 3px #0e143f55}
 #pk .pk-card.back::after,#so .so-card.back::after {content:none}
 #app .screen .icon-btn:focus:not(:focus-visible) {outline:none}
+
+/* Bowling · Neon Arcade */
+#app #bw.screen {--ink:#f7f6ff;--muted:#c0bfe4;--line:#acaff32b;--accent-ink:#76f6ff;background:#090720;color:var(--ink)}
+#app #bw .bw-head {padding:max(9px,env(safe-area-inset-top)) 12px 6px;border-radius:0 0 18px 18px;background:linear-gradient(110deg,#301344,#110f2b 51%,#0b2944);box-shadow:none}
+#bw .bw-stage::after {background:radial-gradient(ellipse at 50% 52%,transparent 55%,#09052080)}
+#bw .bw-total {background:#121129;border:1px solid #42dffe99;box-shadow:0 0 16px #2edeff29}
+#bw .bw-total b {color:#81faff;font:700 19px var(--sans)}
+#bw :is(.bw-card,.bw-hint,.bw-pl) {background:#100e29eb;color:white;border:1px solid #9c8bff55;box-shadow:0 7px 25px #07021870}
+#bw .bw-f.cur {background:#28dcff24;box-shadow:inset 0 2px #57edff}
+#bw .bw-f .r i.x {background:#6cf5ff;color:#130f36}
+#bw .bw-f .r i.sp {background:linear-gradient(135deg,transparent 45%,#ff7bde 46% 55%,transparent 56%)}
+#bw .bw-pl.cur {border-color:#5cefff}
+#bw .bw-hint {border-radius:20px;border-color:#ee59f180}
+#bw .bw-hint b {color:#ffaff0;font:700 17px var(--sans)}
+#bw .bw-banner b {background:none;color:white;filter:drop-shadow(0 0 4px #fc33cb) drop-shadow(0 0 13px #fa17be)}
+#bw .bw-banner span {color:white;text-shadow:0 1px 5px #09051c}
+#bw .bw-poster {box-shadow:0 0 0 2px #e19aff,0 0 16px #ed20ff}
+#bw .bw-poster .veil {background:rgba(35,7,67,var(--veil,.38))}
+#bw .bw-poster .count {background:#100c29dd;color:#fff;letter-spacing:.04em;font-size:9px;padding:4px 6px}
+#bw .bw-hint {text-shadow:none}
