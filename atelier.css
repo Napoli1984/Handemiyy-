@@ -152,3 +152,18 @@
   #gate.open,#home .gp-tile,#home .hb-slide {transition:none}
   #home .hb-slide img {animation:none}
 }
+
+/* Each game has its own settings page. */
+#home .home-inner {grid-template-columns:minmax(0,1fr)}
+#home .home-foot {justify-self:center; padding:4px 0}
+#home .setup {max-width:560px; gap:18px}
+#home .selection {display:grid; justify-content:stretch; gap:14px}
+#home #catalog {display:inline-flex; align-items:center; gap:7px; justify-self:start; min-height:44px; font-size:15px}
+#catalog svg {width:19px; height:19px}
+.game-heading {display:flex; align-items:center; gap:16px; padding:15px 18px; border-radius:18px; background:radial-gradient(ellipse at top left,#90425d,transparent 90%),#39182f}
+.game-heading img {width:clamp(54px,15vw,72px); height:auto; filter:drop-shadow(0 5px 5px #26101f55)}
+#home #chosen {color:#fff7ef; font-size:clamp(23px,6vw,32px); line-height:1.12; outline:none}
+@media(min-width:920px) {
+  #home .gp-tiles {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #home .setup {padding:24px}
+}

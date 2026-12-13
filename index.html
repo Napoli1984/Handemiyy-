@@ -3417,7 +3417,7 @@ body:not(.on-home) .petals { display: none; }
 .home .gp-tile:hover .gp-ic { transform: translateY(-3px) rotate(-3deg) scale(1.08); }
 .home .hunt-art img { width: 86px; height: auto; }
 </style>
-<link rel="stylesheet" href="atelier.css?v=gem1">
+<link rel="stylesheet" href="atelier.css?v=pages1">
 </head>
 <body>
 <div id="gate" class="gate" hidden>
@@ -3572,8 +3572,11 @@ body:not(.on-home) .petals { display: none; }
         <p class="lede" data-i18n="lede"></p>
       </div>
 
-      <div class="setup" tabindex="-1">
-        <div class="selection"><h2 id="chosen"></h2><button type="button" id="catalog" data-i18n="gameSwitch"></button></div>
+      <section class="setup" hidden aria-labelledby="chosen">
+        <header class="selection">
+          <button type="button" id="catalog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-i18n="allGames"></span></button>
+          <div class="game-heading"><img id="chosen-icon" alt="" width="68" height="68"><h2 id="chosen" tabindex="-1"></h2></div>
+        </header>
         <div class="setup-part" id="setup-memory">
         <div class="hunt-card">
           <span class="hunt-art" aria-hidden="true"><img src="h/i-hunt.webp" alt="" width="240" height="206" decoding="async"></span>
@@ -3924,18 +3927,18 @@ body:not(.on-home) .petals { display: none; }
           <p class="record-line" id="tv-record"></p>
         </div>
         <!--more-setups-->
+      </section>
 
-        <div class="home-foot">
-          <div class="foot-left">
-            <button type="button" class="pill-toggle" id="sfx-home" aria-pressed="true"></button>
-            <button type="button" class="pill-toggle" id="music-home" aria-pressed="true"></button>
-            <div class="lang" role="group" data-i18n-attr="aria-label:langLabel">
-              <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
-              <button type="button" data-lang="tr" aria-pressed="false" lang="tr">TR</button>
-            </div>
+      <div class="home-foot">
+        <div class="foot-left">
+          <button type="button" class="pill-toggle" id="sfx-home" aria-pressed="true"></button>
+          <button type="button" class="pill-toggle" id="music-home" aria-pressed="true"></button>
+          <div class="lang" role="group" data-i18n-attr="aria-label:langLabel">
+            <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
+            <button type="button" data-lang="tr" aria-pressed="false" lang="tr">TR</button>
           </div>
-          <span class="fanline" data-i18n="fanline"></span>
         </div>
+        <span class="fanline" data-i18n="fanline"></span>
       </div>
     </div>
   </section>
@@ -4698,7 +4701,7 @@ body:not(.on-home) .petals { display: none; }
       aDuoFound: '{name} trova una coppia e gioca ancora.', aDuoGold: "{name} trova la coppia d'oro: 2 punti. Gioca ancora.",
       aPeek: 'Tutte le carte scoperte per un attimo.', aStars: '{n} stelle su 3',
       // ---- Ultima carta ----
-      gateEnter: 'Entra', gateMusic: 'con la musica', gameSwitch: 'Scegli il gioco', gameMemory: 'Memory', gameUc: 'Ultima carta', gpMemTag: 'Trova le coppie di foto', gpUcTag: 'Resta senza carte per primo',
+      gateEnter: 'Entra', gateMusic: 'con la musica', allGames: 'Tutti i giochi', gameSwitch: 'Scegli il gioco', gameMemory: 'Memory', gameUc: 'Ultima carta', gpMemTag: 'Trova le coppie di foto', gpUcTag: 'Resta senza carte per primo',
       ledeUc: "Resta senza carte prima degli altri giocando lo stesso colore o lo stesso numero. Su ogni carta c'è una foto di Hande.",
       ucIntro: 'Tu contro il computer, da 2 a 4 giocatori. Ogni mano pesca foto nuove.',
       ucOppLabel: 'Avversari', ucOppTag: ['', 'Testa a testa', 'In tre', 'Tavolo pieno'], ucOpp1: '1 avversario', ucOppN: '{n} avversari',
@@ -5084,7 +5087,7 @@ body:not(.on-home) .petals { display: none; }
       aDuoFound: '{name} bir eş buldu, tekrar oynuyor.', aDuoGold: '{name} altın eşi buldu: 2 puan. Tekrar oynuyor.',
       aPeek: 'Tüm kartlar bir anlığına açık.', aStars: '3 üzerinden {n} yıldız',
       // ---- Son Kart ----
-      gateEnter: 'Gir', gateMusic: 'müzikle', gameSwitch: 'Oyunu seç', gameMemory: 'Memory', gameUc: 'Son Kart', gpMemTag: 'Fotoğraf eşlerini bul', gpUcTag: 'Kartlarını ilk sen bitir',
+      gateEnter: 'Gir', gateMusic: 'müzikle', allGames: 'Tüm oyunlar', gameSwitch: 'Oyunu seç', gameMemory: 'Memory', gameUc: 'Son Kart', gpMemTag: 'Fotoğraf eşlerini bul', gpUcTag: 'Kartlarını ilk sen bitir',
       ledeUc: 'Aynı rengi ya da aynı sayıyı oynayarak kartlarını herkesten önce bitir. Her kartta bir Hande fotoğrafı var.',
       ucIntro: 'Bilgisayara karşı, 2 ile 4 oyuncu arası. Her elde yeni fotoğraflar.',
       ucOppLabel: 'Rakipler', ucOppTag: ['', 'Bire bir', 'Üç kişi', 'Dolu masa'], ucOpp1: '1 rakip', ucOppN: '{n} rakip',
@@ -5909,6 +5912,7 @@ body:not(.on-home) .petals { display: none; }
     $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     renderAudio(); renderCount(); renderHuntCard();
     $('#chosen').textContent = $('#mh-game').textContent = ' ' + t(GAME_NAME[gameSel]);
+    if (!$('.setup').hidden) document.title = t(GAME_NAME[gameSel]) + ' · Handemiyy';
     ucRenderSetup(); pzRenderSetup(); bwRenderSetup(); rwRenderSetup(); tbRenderSetup(); mqRenderSetup(); tvRenderSetup(); soRenderSetup(); tdRenderSetup(); cpRenderSetup(); alRenderSetup(); gvRenderSetup(); gbRenderSetup(); scRenderSetup(); pkRenderSetup(); ppRenderSetup();
     $('#dp-grid').textContent = ''; applyDeck();
     if (P) { pzRenderAids(); pzRenderHead(); }
@@ -5951,7 +5955,7 @@ body:not(.on-home) .petals { display: none; }
   let hbAt = -1, hbTimer = 0;
   function hbNext() {
     const box = $('#home-bg');
-    if (!box || (hbAt >= 0 && (home.hidden || document.hidden))) return;
+    if (!box || (hbAt >= 0 && (home.hidden || document.hidden || $('.cover').hidden))) return;
     const k = hbAt < 0 ? Math.floor(Math.random() * HB_PHOTOS.length) : (hbAt + 1) % HB_PHOTOS.length;
     const [id, x] = HB_PHOTOS[k];
     let el = box.querySelector('.hb-slide[data-id="' + id + '"]');
@@ -15721,7 +15725,7 @@ body:not(.on-home) .petals { display: none; }
   // the album tile takes what is left of the last row of games, or a row of its own
   function alFitTile() {
     const tile = $('.gp-tile[data-game="al"]'), grid = tile && tile.parentElement;
-    if (!tile || home.hidden) return;
+    if (!tile || home.hidden || $('.cover').hidden) return;
     const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
     const n = $$('.gp-tile', grid).length - 1, r = n % cols, span = r ? cols - r : cols;
     tile.style.gridColumn = 'span ' + span;
@@ -18083,7 +18087,7 @@ body:not(.on-home) .petals { display: none; }
     board.textContent = ''; boardMsg.hidden = true;
     game.hidden = true; mapEl.hidden = true; home.hidden = false;
     renderCount(); renderHuntCard(); ucRenderSetup(); pzRenderSetup(); bwRenderSetup(); rwRenderSetup(); tbRenderSetup(); mqRenderSetup(); tvRenderSetup(); soRenderSetup(); tdRenderSetup(); cpRenderSetup(); alRenderSetup(); gvRenderSetup(); gbRenderSetup(); scRenderSetup(); pkRenderSetup(); ppRenderSetup();
-    $(gameSel === 'uc' ? '#btn-uc-play' : gameSel === 'pz' ? '#btn-pz-play' : gameSel === 'bw' ? '#btn-bw-play' : gameSel === 'rw' ? '#btn-rw-play' : gameSel === 'tb' ? '#btn-tb-play' : gameSel === 'mq' ? '#btn-mq-play' : gameSel === 'tv' ? '#btn-tv-play' : gameSel === 'so' ? '#btn-so-play' : gameSel === 'td' ? '#btn-td-play' : gameSel === 'cp' ? '#btn-cp-play' : gameSel === 'al' ? '#btn-al-play' : gameSel === 'gv' ? '#btn-gv-play' : gameSel === 'gb' ? '#btn-gb-play' : gameSel === 'sc' ? '#btn-sc-play' : gameSel === 'pk' ? '#btn-pk-play' : gameSel === 'pp' ? '#btn-pp-play' : '#btn-play').focus({ preventScroll: true });
+    showMenuPage(pageGame());
   }
   function leaveGame() { if (N || !ucEl.hidden || !pzEl.hidden || !bwEl.hidden || !rwEl.hidden || !tbEl.hidden || !mqEl.hidden || !tvEl.hidden || !soEl.hidden || !tdEl.hidden || !cpEl.hidden || !alEl.hidden || !gvEl.hidden || !gbEl.hidden || !scEl.hidden || !pkEl.hidden || !ppEl.hidden) { goHome(); return; } if (S && S.cfg.hunt) showMap(); else goHome(); }
   function openConfirm(online) {
@@ -18192,14 +18196,52 @@ body:not(.on-home) .petals { display: none; }
   $('#fin-try').addEventListener('click', () => { closeOverlays(); startGame(makeConfig(cards, false, false, specialsOn)); });
   $('#fin-new').addEventListener('click', () => { newHunt(); showMap(); });
   $('#fin-menu').addEventListener('click', goHome);
-  $$('.gp-tile[data-game]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.game !== gameSel) { setGameSel(b.dataset.game); Sound.flip(); }
-    const panel = $('.setup');
-    panel.focus({preventScroll:true});
-    panel.scrollIntoView({block:'start', behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+  // The catalogue and each game's settings are separate history entries.
+  const gamePages = {
+    memory:'memory', uc:'ultima-carta', pz:'puzzle', bw:'bowling', rw:'ruota',
+    tb:'tombola', mq:'quiz', pp:'pioggia-di-perle', pk:'poker', sc:'scacchi',
+    gb:'gran-bazar', gv:'gratta-e-scopri', al:'album', cp:'collana-di-perle',
+    td:'differenze', so:'scopa', tv:'tavla'
+  };
+  const pageGame = () => Object.keys(gamePages).find(key => location.hash === '#gioco/' + gamePages[key]);
+  const catalogView = $('.cover'), settingsView = $('.setup');
+  let catalogTop = 0;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function showMenuPage(key, focus = true) {
+    const tile = $('.gp-tile[data-game="' + (key || gameSel) + '"]');
+    catalogView.hidden = !!key;
+    settingsView.hidden = !key;
+    if (key) {
+      setGameSel(key);
+      $('#chosen-icon').src = $('.gp-ic', tile).src;
+      document.title = t(GAME_NAME[key]) + ' · Handemiyy';
+      home.scrollTop = 0;
+      if (focus) $('#chosen').focus({preventScroll:true});
+    } else {
+      document.title = 'Handemiyy';
+      alFitTile();
+      home.scrollTop = catalogTop;
+      if (focus) tile.focus({preventScroll:true});
+    }
+  }
+  $$('.gp-tile[data-game]').forEach(tile => tile.addEventListener('click', () => {
+    const key = tile.dataset.game;
+    catalogTop = home.scrollTop;
+    history.pushState({fromCatalog:true}, '', '#gioco/' + gamePages[key]);
+    showMenuPage(key);
+    Sound.flip();
   }));
   $('#catalog').addEventListener('click', () => {
-    $('.gp-tile[aria-pressed="true"]').focus({preventScroll:true});
-    $('.game-pick').scrollIntoView({block:'start', behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+    if (history.state?.fromCatalog) history.back();
+    else {
+      history.replaceState(null, '', location.pathname + location.search);
+      showMenuPage(null);
+    }
+  });
+  window.addEventListener('popstate', () => {
+    // Don't tear down a running match when the phone's Back button is used.
+    if (!home.hidden) showMenuPage(pageGame());
   });
   $$('.uc-opp-pick button').forEach((b) => b.addEventListener('click', () => { ucOpp = +b.dataset.opp; store.set('hm-uc-opp', ucOpp); ucRenderSetup(); Sound.tick2(); }));
   $('#btn-uc-play').addEventListener('click', () => { AudioCore.get(); Sound.flip(); ucStart(true); });
@@ -18342,7 +18384,7 @@ body:not(.on-home) .petals { display: none; }
     sync(); new MutationObserver(sync).observe(home, { attributes: true, attributeFilter: ['hidden'] });
     // the doors of the palace: every time the site opens, except when coming back from a game page or an invite
     const q = new URLSearchParams(location.search), gate = $('#gate');
-    if (!gate || q.get('room') || q.get('album')) return;
+    if (!gate || pageGame() || q.get('room') || q.get('album')) return;
     gate.hidden = false;
     // she can pick the language right at the door
     const gl = () => $$('[data-gl]', gate).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gl === lang)));
@@ -18358,7 +18400,8 @@ body:not(.on-home) .petals { display: none; }
   })();
   applyLang();
   setMode(mode);
-  setGameSel(gameSel);
+  if (pageGame() && !new URLSearchParams(location.search).has('room')) showMenuPage(pageGame(), false);
+  else setGameSel(gameSel);
   $$('.online-btn').forEach((b) => { b.hidden = !netOk(); });
   (() => {
     // an invite link: ?room=CODE (and the relay it uses)
